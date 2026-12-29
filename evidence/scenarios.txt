@@ -1,0 +1,7 @@
+T01 preserved signed query, no probe
+T02 detected DASH and recovered from blocked probe
+T10 Playlist or media file not found.
+Retry
+Troubleshooting
+live m3u8 {'start': 20, 'end': 22.02213, 'before': 7.257422, 'after': 4.246912000000002, 'kind': 'live'}
+live mpd {'start': 81.766, 'end': 86.164, 'before': 10.460740000000001, 'after': 6.045204999999996, 'kind': 'live'}

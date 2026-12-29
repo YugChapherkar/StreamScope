@@ -1,0 +1,3 @@
+hls 200 {'requestId': 'd4a844a1-9245-490b-b17e-d76f09b809f8', 'format': 'hls', 'structure': 'multivariant', 'kind': 'unknown', 'targetDurationSec': None, 'encryptionSignaled': None, 'renditions': [{'id': 'v0', 'width': 1280, 'height': 720, 'declaredBps': 1800000, 'codec': None}], 'warnings': ['CHILD_PLAYLISTS_NOT_READ']}
+dash 200 {'requestId': '155980e1-da4a-4a16-8173-e51275a12959', 'format': 'dash', 'structure': 'mpd', 'kind': 'vod', 'targetDurationSec': None, 'encryptionSignaled': False, 'renditions': [{'id': 'p0-a0-r0', 'width': 1280, 'height': 720, 'declaredBps': 1800000, 'codec': 'avc1.4d401f'}], 'warnings': []}
+HTTP limits and validation passed

@@ -1,0 +1,14 @@
+mp4 playing ['Browser native', '1280 × 720', '—', '—', '—', '36.0 s', '0 / 2', '118 ms', '0 · 0.0 s']
+mkv playing ['Browser native', '1280 × 720', '—', '—', '—', '6.3 s', '0 / 1', '67 ms', '0 · 0.0 s']
+hls playing ['hls.js v1.7.5', '1280 × 720', '2.27 Mbps', '2.0 s', '539.04 Mbps', '33.8 s', '0 / 57', '118 ms', '0 · 0.0 s']
+dash playing ['dash.js v5.3.0', '640 × 360', '500.0 kbps', '2.0 s', '6.92 Mbps', '3.6 s', '0 / 12', '127 ms', '0 · 0.0 s']
+video playing ['Browser native', '1280 × 720', '—', '—', '—', '36.0 s', '0 / 4', '51 ms', '0 · 0.0 s']
+demo.mp4 AVC · AAC audio · likely supported
+demo.mkv AVC · AAC audio · likely supported
+ac3.mkv AVC · AC3 may be unsupported. Try AAC audio.
+silent.mp4 AVC · No audio track
+subtitles and pause passed
+redaction passed
+host and embed passed
+[29, 0]
+errors []

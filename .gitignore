@@ -1,0 +1,7 @@
+node_modules
+dist
+public/sdk
+public/media
+.env
+launch.cjs
+public/reference

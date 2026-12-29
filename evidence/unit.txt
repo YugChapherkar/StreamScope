@@ -1,0 +1,1 @@
+Metrics, captions and manifest checks passed

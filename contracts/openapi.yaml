@@ -1,0 +1,152 @@
+openapi: 3.1.0
+info:
+  title: StreamScope Manifest API
+  version: 1.0.0
+  description: Inspect a supplied manifest in memory. No remote fetching, playback or storage.
+servers:
+  - url: /v1
+paths:
+  /inspect:
+    post:
+      operationId: inspectManifest
+      summary: Extract declared stream metadata from HLS or DASH text
+      security:
+        - serviceKey: []
+      description: |
+        Limit the UTF-8 JSON body to 1048576 bytes. Use a server-side key.
+        Do not resolve external references. No media or license requests.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Input'
+            examples:
+              hls:
+                value:
+                  format: hls
+                  manifest: |
+                    #EXTM3U
+                    #EXT-X-STREAM-INF:BANDWIDTH=1800000,RESOLUTION=1280x720
+                    720/index.m3u8
+              dash:
+                value:
+                  format: dash
+                  manifest: |
+                    <MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" minBufferTime="PT1S" mediaPresentationDuration="PT12S" profiles="urn:mpeg:dash:profile:isoff-on-demand:2011">
+                      <Period><AdaptationSet mimeType="video/mp4">
+                        <Representation id="a" bandwidth="1800000" width="1280" height="720" codecs="avc1.4d401f">
+                          <BaseURL>video.mp4</BaseURL>
+                          <SegmentBase indexRange="800-950"><Initialization range="0-799"/></SegmentBase>
+                        </Representation>
+                      </AdaptationSet></Period>
+                    </MPD>
+      responses:
+        '200':
+          description: Parsed metadata. Does not guarantee playable media.
+          headers:
+            Cache-Control:
+              schema: {type: string, const: no-store}
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Result'
+              examples:
+                hls:
+                  value:
+                    requestId: req_demo1
+                    format: hls
+                    structure: multivariant
+                    kind: unknown
+                    targetDurationSec: null
+                    encryptionSignaled: null
+                    renditions:
+                      - {id: v0, width: 1280, height: 720, declaredBps: 1800000, codec: null}
+                    warnings: [CHILD_PLAYLISTS_NOT_READ]
+                dash:
+                  value:
+                    requestId: req_demo2
+                    format: dash
+                    structure: mpd
+                    kind: vod
+                    targetDurationSec: null
+                    encryptionSignaled: false
+                    renditions:
+                      - {id: p0-a0-r0, width: 1280, height: 720, declaredBps: 1800000, codec: avc1.4d401f}
+                    warnings: []
+        '400':
+          $ref: '#/components/responses/Failure'
+        '401':
+          $ref: '#/components/responses/Failure'
+        '413':
+          $ref: '#/components/responses/Failure'
+        '415':
+          $ref: '#/components/responses/Failure'
+        '422':
+          $ref: '#/components/responses/Failure'
+        '429':
+          description: Rate limited. Retry after the indicated number of seconds.
+          headers:
+            Retry-After:
+              schema: {type: integer, minimum: 1}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Failure'}
+        '500':
+          $ref: '#/components/responses/Failure'
+components:
+  securitySchemes:
+    serviceKey:
+      type: http
+      scheme: bearer
+  responses:
+    Failure:
+      description: Sanitized error. Exclude submitted text, identifiers and URLs.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Failure'}
+  schemas:
+    Input:
+      type: object
+      additionalProperties: false
+      required: [manifest]
+      properties:
+        format: {type: string, enum: [auto, hls, dash], default: auto}
+        manifest: {type: string, minLength: 1, maxLength: 1048576}
+    Rendition:
+      type: object
+      additionalProperties: false
+      required: [id, width, height, declaredBps, codec]
+      properties:
+        id: {type: string, pattern: '^(v[0-9]+|p[0-9]+-a[0-9]+-r[0-9]+)$'}
+        width: {type: [integer, 'null'], minimum: 1}
+        height: {type: [integer, 'null'], minimum: 1}
+        declaredBps: {type: [integer, 'null'], minimum: 1}
+        codec: {type: [string, 'null'], maxLength: 128}
+    Result:
+      type: object
+      additionalProperties: false
+      required: [requestId, format, structure, kind, targetDurationSec, encryptionSignaled, renditions, warnings]
+      properties:
+        requestId: {type: string, minLength: 1}
+        format: {type: string, enum: [hls, dash]}
+        structure: {type: string, enum: [multivariant, media, mpd]}
+        kind: {type: string, enum: [live, vod, unknown]}
+        targetDurationSec: {type: [number, 'null'], exclusiveMinimum: 0}
+        encryptionSignaled: {type: [boolean, 'null']}
+        renditions:
+          type: array
+          maxItems: 512
+          items: {$ref: '#/components/schemas/Rendition'}
+        warnings:
+          type: array
+          uniqueItems: true
+          items: {type: string, enum: [CHILD_PLAYLISTS_NOT_READ, PROTECTION_SIGNALED, NO_VIDEO_LADDER, PARTIAL_METADATA]}
+    Failure:
+      type: object
+      additionalProperties: false
+      required: [requestId, code, message]
+      properties:
+        requestId: {type: string, minLength: 1}
+        code: {type: string, enum: [BAD_REQUEST, UNAUTHORIZED, TOO_LARGE, UNSUPPORTED_MEDIA_TYPE, MANIFEST_INVALID, LIMIT_EXCEEDED, RATE_LIMITED, INTERNAL]}
+        message: {type: string, maxLength: 200}

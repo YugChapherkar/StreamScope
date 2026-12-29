@@ -1,0 +1,226 @@
+.guide {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 800px);
+  gap: clamp(32px, 6vw, 96px);
+  max-width: 1160px;
+  margin: 42px auto;
+  align-items: start;
+  color: #c4c7ce;
+  font-size: 15px;
+  line-height: 1.74;
+}
+.toc {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  font-size: 14px;
+}
+.chapterLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 600 12px monospace;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #f5f6f7;
+  margin-bottom: 20px;
+}
+.chapterLabel svg,
+.references a,
+.guideFile,
+.examples > a > svg:first-child {
+  color: var(--lime);
+}
+.chapterLinks a {
+  padding: 10px 14px;
+  border-left: 2px solid #303235;
+}
+.chapterLinks a[aria-current] {
+  color: var(--lime);
+  border-color: currentColor;
+  background: #7ded4110;
+}
+.guideFile {
+  margin-top: 22px;
+  font-size: 13px;
+  padding: 10px 0;
+}
+.guide h1,
+.guide h2,
+.guide h3,
+.guide strong,
+.examples a {
+  color: white;
+}
+.guide h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+  margin: 0;
+}
+.guide .lead {
+  font-size: 17px;
+  margin: 10px 0 24px;
+}
+.guide h2 {
+  display: flex;
+  justify-content: start;
+  font:
+    650 24px 'Inter Variable',
+    sans-serif;
+  letter-spacing: -0.7px;
+  text-transform: none;
+  min-height: 0;
+  margin: 0 0 18px;
+  gap: 13px;
+}
+.guide h2 span {
+  font: 14px monospace;
+  color: var(--lime);
+}
+.guide h3 {
+  margin: 25px 0 4px;
+  font-size: 17px;
+}
+.guide p,
+.guide li {
+  margin: 9px 0;
+}
+.guide ul,
+.guide ol {
+  padding-left: 22px;
+}
+.guide li::marker {
+  color: var(--lime);
+}
+.guide section {
+  border-top: 1px solid #2a2e2d;
+  margin-top: 34px;
+  padding-top: 30px;
+  scroll-margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.guide code {
+  font:
+    13px ui-monospace,
+    monospace;
+  padding: 2px 5px;
+}
+.guide pre {
+  padding: 20px 16px;
+  margin: 0;
+  max-height: none;
+  background: #141618;
+  border-radius: 0;
+}
+.guide pre code {
+  background: none;
+  color: #e6e9eb;
+  padding: 0;
+  line-height: 1.75;
+}
+.snippet {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1c1e20;
+  margin: 18px 0;
+}
+.snippet button {
+  margin-left: auto;
+  font-size: 13px;
+  padding: 9px 14px;
+}
+.examples {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.examples a {
+  background: #1b1d1f;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 18px;
+  gap: 13px;
+  font-weight: 600;
+}
+.examples a:hover {
+  border-color: var(--lime);
+}
+.examples a > svg:first-child {
+  width: 24px;
+  height: 24px;
+}
+.examples a > svg:last-child {
+  margin-left: auto;
+  color: var(--muted);
+}
+.examples small {
+  font: 13px monospace;
+  margin-top: 3px;
+}
+.guide .hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+.references {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  font-size: 13px;
+  margin: 12px 0 16px;
+}
+.references a:hover,
+.guideFile:hover {
+  text-decoration: underline;
+}
+@media (max-width: 950px) {
+  .guide {
+    display: block;
+    margin: 14px auto;
+    max-width: 770px;
+  }
+  .toc {
+    position: static;
+    margin-bottom: 20px;
+  }
+  .chapterLinks {
+    display: flex;
+    overflow: auto;
+    padding-bottom: 6px;
+  }
+  .chapterLinks a {
+    white-space: nowrap;
+    border: 0;
+    border-bottom: 2px solid var(--line);
+  }
+  .chapterLabel {
+    display: none;
+  }
+  .guideFile {
+    margin-top: 2px;
+  }
+  .guide h2 {
+    font-size: 21px;
+  }
+}
+@media (max-width: 630px) {
+  .examples {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .examples a {
+    padding: 11px 14px;
+  }
+  .examples small {
+    display: inline;
+    margin-left: 10px;
+  }
+  .guide {
+    font-size: 14px;
+  }
+  .guide .lead {
+    font-size: 15px;
+  }
+}

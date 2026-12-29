@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="icon" href="/mark.svg" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>StreamScope SDK host</title>
+    <link rel="stylesheet" href="/sdk/style.css" />
+    <style>
+      body {
+        background: #101114;
+        color: white;
+        font: 16px system-ui;
+        margin: 4vw;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      main > div,
+      iframe {
+        width: 100%;
+        aspect-ratio: 16/9;
+        border: 0;
+      }
+      button {
+        padding: 12px;
+        margin: 12px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Independent SDK players</h1>
+    <main>
+      <div></div>
+      <div></div>
+    </main>
+    <button>Load both examples</button>
+    <h2>Embedded player</h2>
+    <iframe title="Embedded player" allow="fullscreen; picture-in-picture; autoplay"></iframe>
+    <script type="module" src="/host.js"></script>
+  </body>
+</html>

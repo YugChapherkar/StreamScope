@@ -1,0 +1,1 @@
+Rejected untrusted origin, sibling frame and unknown command. Accepted parent getStats.

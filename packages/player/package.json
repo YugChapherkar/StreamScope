@@ -1,0 +1,1 @@
+{"name":"@streamscope/player","version":"1.0.0","type":"module","files":["dist"],"exports":{".":{"types":"./dist/player.d.ts","import":"./dist/player.js"},"./style.css":"./dist/style.css"}}

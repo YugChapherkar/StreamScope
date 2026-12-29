@@ -1,0 +1,236 @@
+.yug {
+  position: relative;
+  background: #030405;
+  color: white;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  font: 14px system-ui;
+  container-type: inline-size;
+}
+.yug [hidden] {
+  display: none !important;
+}
+.yug video,
+.yug-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.yug-art {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #14231190, transparent 62%), #050708;
+}
+.yug-art:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#9ac28c26 0.8px, transparent 1px) center/16px 16px;
+  mask-image: radial-gradient(ellipse, #000, transparent 76%);
+}
+.yug button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 42px;
+  min-height: 44px;
+  background: none;
+  color: white;
+  border: 0;
+  cursor: pointer;
+  padding: 0 6px;
+  font: inherit;
+}
+.yug button:hover,
+.yug button.on {
+  color: #82ec45;
+}
+.yug button svg {
+  width: 20px;
+  height: 20px;
+}
+.yug button.yug-center {
+  position: absolute;
+  border: 1px solid #96f85d85;
+  background: #121e12;
+  box-shadow:
+    0 0 0 9px #79e13909,
+    0 0 60px #74dd322b;
+  border-radius: 100%;
+  width: clamp(50px, 10cqw, 80px);
+  aspect-ratio: 1;
+  color: #86ed46;
+}
+.yug .yug-center svg {
+  width: 44%;
+  height: auto;
+  fill: currentColor;
+  margin-left: 5%;
+}
+.yug .yug-center:hover {
+  background: #74dd32;
+  color: black;
+}
+.yug-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, #000e);
+  padding: 40px 18px 8px;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.yug-bar > * {
+  pointer-events: auto;
+}
+.yug-bar div {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.yug-bar span {
+  margin: 0 auto 0 10px;
+  font: 500 12px system-ui;
+  font-variant-numeric: tabular-nums;
+}
+.yug-bar button:first-child svg {
+  fill: currentColor;
+}
+.yug-bar input {
+  appearance: none;
+  display: block;
+  cursor: pointer;
+  height: 24px;
+  margin: 0;
+  width: 100%;
+  background: linear-gradient(
+      to right,
+      #ff304b var(--played),
+      #ddd var(--played) var(--loaded),
+      #ffffff45 var(--loaded)
+    )
+    center/100% 4px no-repeat;
+}
+.yug-bar div input {
+  width: 68px;
+  background: linear-gradient(to right, white var(--played), #fff5 var(--played)) center/100% 4px
+    no-repeat;
+}
+.yug input::-webkit-slider-thumb {
+  appearance: none;
+  background: #ff304b;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+.yug div div input::-webkit-slider-thumb {
+  background: white;
+}
+.yug-menu,
+.yug-message {
+  position: absolute;
+  background: #191b1df7;
+  padding: 10px 15px;
+  border: 1px solid #ffffff24;
+  border-radius: 9px;
+  z-index: 3;
+}
+.yug-message {
+  top: 7%;
+  max-width: 83%;
+  font-size: 13px;
+  pointer-events: none;
+}
+.yug-message:empty {
+  display: none;
+}
+.yug-menu {
+  right: 12px;
+  bottom: 76px;
+  max-height: calc(100% - 100px);
+  overflow: auto;
+}
+.yug-menu label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 44px;
+}
+.yug-menu select {
+  color: white;
+  background: #303236;
+  padding: 6px;
+  border: 0;
+  border-radius: 5px;
+}
+.yug-fade:not(:focus-within) .yug-bar {
+  opacity: 0;
+}
+.yug video::cue {
+  background: #000b;
+}
+.yug video::-webkit-media-text-track-container {
+  transform: translateY(-19%);
+}
+@container (max-width:570px) {
+  .yug-bar {
+    padding: 12px 6px 1px;
+  }
+  .yug-bar div input,
+  .yug-bar button[title='Picture in picture'] {
+    display: none;
+  }
+  .yug-bar span {
+    font-size: 11px;
+    margin-left: 2px;
+  }
+  .yug button {
+    min-width: 34px;
+    padding: 0 3px;
+  }
+  .yug-bar div {
+    gap: 0;
+  }
+  .yug-message {
+    font-size: 11px;
+    top: 3px;
+    padding: 5px;
+  }
+  .yug-bar button:not([title]) {
+    font-size: 10px;
+  }
+  .yug-menu {
+    bottom: 56px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yug-bar {
+    transition: none;
+  }
+}
+.yug button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.yug button:focus-visible,
+.yug input:focus-visible,
+.yug:focus-visible {
+  outline: 2px solid #81e841;
+  outline-offset: -2px;
+}
+@container (max-width:420px) {
+  .yug-bar button {
+    min-width: 40px;
+  }
+  .yug-bar button[title='Mute'],
+  .yug-bar button[title='Unmute'] {
+    min-width: 34px;
+  }
+}
